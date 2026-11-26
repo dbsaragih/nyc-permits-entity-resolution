@@ -37,7 +37,7 @@ The project demonstrates a reproducible ETL pattern used in data engineering wor
 | Spatial reference | WGS84 (EPSG:4326) for source coordinates; NY State Plane Long Island (EPSG:2263, feet) for distance work |
 | Spatial QA | Own point-in-polygon tract assignment reconciled against the tract field published by DOB |
 | Database | `permits_er`, schemas `raw` → `staging` → `matching` → `mart` |
-| Stack | PostgreSQL 18, PostGIS 3.6.2, pg_trgm, fuzzystrmatch, unaccent, Python 3.14, rapidfuzz, SQLAlchemy + psycopg 3, pytest |
+| Stack | PostgreSQL 18 + PostGIS 3.6.2 (Windows), pg_trgm, fuzzystrmatch; Python 3.14 in WSL Ubuntu (uv), rapidfuzz, SQLAlchemy + psycopg 3, pytest |
 | Documentation | Numbered docs: `01_problem_statement`, `02_data_sources`, `03_data_quality_report`, `04_matching_methodology`, `05_findings` |
 
 ---
@@ -67,8 +67,8 @@ Source data remain under the NYC Open Data and Open NY terms of use; see `DATA_L
 | 2026-11-03 | Publishing review | Privacy and publish / keep-local rules agreed (Section 4) |
 | 2026-11-03 | Stage 0 – environment | PostGIS Bundle 3.6.2 for PostgreSQL 18 installed via the OSGeo Windows installer; verified in `pg_available_extensions` |
 | 2026-11-04 | Planning | 14-stage progress timeline created |
-| 2026-11-26 | Stage 0 – status check | Database, project scaffold and first push being verified |
-
+| 2026-11-26 | Stage 0 – environment | Windows application-control policy blocked a compiled pandas module and PostgreSQL's `unaccent` library; Python moved to WSL Ubuntu (uv, Python 3.14), PostgreSQL + PostGIS kept on Windows, `unaccent` dropped (accent stripping moves to Python) |
+| 2026-11-26 | Stage 0 – scaffold | Project structure, config, database setup script and smoke test passing; first push to GitHub |
 ---
 
 ## 6. Pipeline workflow

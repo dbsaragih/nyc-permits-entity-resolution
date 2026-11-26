@@ -1,0 +1,29 @@
+# Column names marked (confirm) are verified during Stage 1 profiling.
+sources:
+  permits:
+    domain: data.cityofnewyork.us
+    dataset_id: rbx6-tga4          # DOB NOW: Build – Approved Permits
+    issued_from: "2025-01-01"
+    boroughs: [MANHATTAN, BRONX, BROOKLYN, QUEENS, STATEN ISLAND]
+  registry:
+    domain: data.ny.gov
+    dataset_id: n9v6-gdp6          # Active Corporations: Beginning 1800
+    counties: [NEW YORK, KINGS, QUEENS, BRONX, RICHMOND]   # (confirm)
+  census_tracts:
+    domain: data.cityofnewyork.us
+    dataset_id: 63ge-mke6          # 2020 Census Tracts, clipped to shoreline
+ingest:
+  page_size: 50000
+  request_timeout_s: 120
+  max_retries: 5
+matching:
+  targets: [owner_business_name, applicant_business_name]   # (confirm)
+  thresholds:
+    auto_match: 92     # score >= 92 -> auto-match
+    review: 80         # 80 <= score < 92 -> manual review; < 80 -> no-match
+  review_sample_size: 200
+spatial:
+  srid_wgs84: 4326
+  srid_nyc: 2263       # NY State Plane Long Island, feet (confirm from .prj)
+privacy:
+  drop_personal_name_columns: true

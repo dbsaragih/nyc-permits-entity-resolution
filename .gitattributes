@@ -1,0 +1,7 @@
+# Normalise line endings in the repo; Windows checkout keeps CRLF where needed
+* text=auto
+*.sql  text eol=lf
+*.py   text eol=lf
+*.md   text eol=lf
+*.yaml text eol=lf
+*.ps1  text eol=crlf
