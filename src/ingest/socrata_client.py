@@ -1,6 +1,8 @@
-"""Generic Socrata (SODA API) client: paginated fetch with retries.
+"""Generic Socrata (SODA API) client: keyset-paginated fetch with retries.
 
-Works for any Socrata domain/dataset (NYC Open Data, data.ny.gov, etc.).
+Uses :id as a stable cursor instead of $offset, so pagination stays correct
+even if the underlying dataset is updated while a fetch is in progress
+(offset-based pagination on a mutating dataset can skip or duplicate rows).
 """
 import os
 import time
@@ -26,24 +28,31 @@ def fetch_all(
 ) -> Iterator[list[dict]]:
     """Yield successive pages (lists of row dicts) from a Socrata dataset.
 
-    Uses $limit / $offset pagination. Retries transient errors (5xx, timeouts,
-    connection errors) with exponential backoff. Raises on repeated failure.
+    Uses keyset pagination on the internal :id column (always included in
+    the select), ordered ascending, with $where narrowing to rows after the
+    last-seen :id. This is safe against concurrent writes to the source
+    dataset, unlike $limit/$offset pagination.
     """
     url = f"https://{domain}/resource/{dataset_id}.json"
     token = os.getenv("SOCRATA_APP_TOKEN") or None
     headers = {"X-App-Token": token} if token else {}
 
-    offset = 0
+    last_id: str | None = None
     while True:
-        params = {"$limit": page_size, "$offset": offset, "$order": ":id"}
-        if where:
-            params["$where"] = where
+        id_filter = f":id > '{last_id}'" if last_id else None
+        combined_where = " AND ".join(w for w in (where, id_filter) if w)
+
+        params = {"$limit": page_size, "$order": ":id", "$select": "*, :id"}
+        if combined_where:
+            params["$where"] = combined_where
 
         page = _get_with_retries(url, params, headers, timeout_s, max_retries)
         if not page:
             return
+
         yield page
-        offset += len(page)
+        last_id = page[-1][":id"]
+
         if len(page) < page_size:
             return  # last page was partial -> no more data
 
