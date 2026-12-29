@@ -94,3 +94,15 @@ Full breakdown in the profiling script output.
    field (apply separately per target: owner vs. applicant).
 3. Exclude rows with missing coordinates from spatial analysis; keep them in
    the entity-resolution step (matching does not require coordinates).
+
+## 8. Stage 7 normalization — outcomes
+
+- `staging.permits`: 290,248 rows (one per `work_permit` + `sequence_number`,
+  including 2 rows where `sequence_number` was blank in the source and was
+  coalesced to `0`).
+- `staging.permits_latest` (view): 227,706 rows — one per `work_permit`,
+  keeping only the latest `sequence_number`. This view, not `staging.permits`,
+  is the input for Stage 8 (matching) and Stage 10 (spatial analysis).
+- `staging.registry`: 2,114,937 rows (2,114,939 minus 2 duplicate `dos_id`).
+- Business-name normalization verified on sample rows: punctuation stripped
+  correctly (e.g. "KINGS VILLAGE CORP." -> "KINGS VILLAGE CORP").
