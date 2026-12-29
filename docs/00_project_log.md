@@ -69,6 +69,7 @@ Source data remain under the NYC Open Data and Open NY terms of use; see `DATA_L
 | 2026-11-04 | Planning | 14-stage progress timeline created |
 | 2026-11-26 | Stage 0 – environment | Windows application-control policy blocked a compiled pandas module and PostgreSQL's `unaccent` library; Python moved to WSL Ubuntu (uv, Python 3.14), PostgreSQL + PostGIS kept on Windows, `unaccent` dropped (accent stripping moves to Python) |
 | 2026-11-26 | Stage 0 – scaffold | Project structure, config, database setup script and smoke test passing; first push to GitHub |
+| 2026-12-29 | Stage 5 – ingestion | Semua 3 sumber berhasil di-load ke raw schema: census_tracts (2,325 baris), registry (2,114,939 baris), permits (341,278 baris); nol error, nol duplikasi |
 ---
 
 ## 6. Pipeline workflow

@@ -1,14 +1,13 @@
-# Column names marked (confirm) are verified during Stage 1 profiling.
 sources:
   permits:
     domain: data.cityofnewyork.us
     dataset_id: rbx6-tga4          # DOB NOW: Build – Approved Permits
     issued_from: "2025-01-01"
-    boroughs: [MANHATTAN, BRONX, BROOKLYN, QUEENS, STATEN ISLAND]
+    boroughs: [Manhattan, Bronx, Brooklyn, Queens, Staten Island]
   registry:
     domain: data.ny.gov
     dataset_id: n9v6-gdp6          # Active Corporations: Beginning 1800
-    counties: [NEW YORK, KINGS, QUEENS, BRONX, RICHMOND]   # (confirm)
+    counties: [New York, Kings, Queens, Bronx, Richmond]
   census_tracts:
     domain: data.cityofnewyork.us
     dataset_id: 63ge-mke6          # 2020 Census Tracts, clipped to shoreline
@@ -17,13 +16,14 @@ ingest:
   request_timeout_s: 120
   max_retries: 5
 matching:
-  targets: [owner_business_name, applicant_business_name]   # (confirm)
+  targets: [owner_business_name, applicant_business_name]
+  registry_name_column: current_entity_name
   thresholds:
-    auto_match: 92     # score >= 92 -> auto-match
-    review: 80         # 80 <= score < 92 -> manual review; < 80 -> no-match
+    auto_match: 92
+    review: 80
   review_sample_size: 200
 spatial:
   srid_wgs84: 4326
-  srid_nyc: 2263       # NY State Plane Long Island, feet (confirm from .prj)
+  srid_nyc: 2263       # NY State Plane Long Island, feet — confirmed at Stage 10
 privacy:
-  drop_personal_name_columns: true
+  drop_personal_name_columns: true  # applicant_first_name/last_name, owner_name, filing_representative_*_name
