@@ -33,3 +33,21 @@ def test_normalize_address_basic():
 
 def test_normalize_address_empty():
     assert normalize_address(None) == ""
+
+def test_normalize_business_name_hyphen_variants_agree():
+    assert normalize_business_name("GEM-QUALITY CORPORATION") == normalize_business_name(
+        "GEM - QUALITY CORPORATION"
+    )
+
+
+def test_normalize_business_name_parentheses():
+    assert normalize_business_name("LENDLEASE(US)CONSTRUCTION") == "LENDLEASE US CONSTRUCTION"
+    assert normalize_business_name("LENDLEASE (US) CONSTRUCTION INC") == "LENDLEASE US CONSTRUCTION INC"
+
+
+def test_normalize_business_name_trailing_asterisk():
+    assert normalize_business_name("BROOKLYN CONSTRUCTION GR*") == "BROOKLYN CONSTRUCTION GR"
+
+
+def test_normalize_business_name_slash():
+    assert normalize_business_name("ABC/DEF CORP") == "ABC DEF CORP"
