@@ -21,4 +21,6 @@ data/
 
 # Logs / OS
 *.log
-Thumbs.db
+Thumbs.dblogs/
+permits_er_backup.*
+*.dump
